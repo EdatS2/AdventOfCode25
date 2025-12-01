@@ -11,20 +11,22 @@
       forSystem = nixpkgs.lib.genAttrs supportedSystems;
     in 
     {
+      languages.cplusplus.enable = true;
       devShells = forSystem (system:
         let 
             pkgs = import nixpkgs { inherit system; }; 
         in
         {
-            default = pkgs.mkShell.override {stdenv =
-            pkgs.clangStdenv;} {
-                packages = with pkgs; [
-                    clang-tools
+            default = pkgs.mkShell.override{stdenv = pkgs.libcxxStdenv;
+            } {
+                nativeBuildInputs = with pkgs; [
+                    (lib.hiPrio llvmPackages_21.clang-tools)
                     cmake
                 ];
-                buildInputs = with pkgs; [
-                    libcxx
-                ];
+                # buildInputs = with pkgs; [
+                #     libcxx
+                #     libc
+                # ];
             };
         }
         );
