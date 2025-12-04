@@ -22,6 +22,7 @@
                 nativeBuildInputs = with pkgs; [
                     (lib.hiPrio llvmPackages_21.clang-tools)
                     cmake
+                    gdb
                 ];
                 # buildInputs = with pkgs; [
                 #     libcxx
